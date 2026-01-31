@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Gincana - Equipes</title>
+
+<style>
+   body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: system-ui;
+    background:
+      linear-gradient(
+        rgba(0, 0, 0, 0.20),
+        rgba(0, 0, 0, 0.30)
+      ),
+      url("https://i.postimg.cc/SsdnSQ0R/Sem-Titulo-2.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    color: white;
+    text-align: center;
+    padding: 70px 250px;
+  }
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+    }
+
+    .tela {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 20px;
+    }
+
+    input {
+        width: 90%;
+        max-width: 520px;
+        padding: 14px;
+        font-size: 16px;
+        margin-bottom: 15px;
+    }
+
+    button {
+        padding: 20px 30px;
+        font-size: 20px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+    }
+
+    .resultado {
+        display: none;
+        color: white;
+    }
+
+    .resultado img {
+            width: 480px;
+            max-width: 90%;
+            margin: 20px 0;
+            animation: entrada 0.8s ease-out;
+        }
+
+    @keyframes mascoteEntrada {
+        from {
+            transform: scale(0.5);
+            opacity: 0;
+        }
+        to {
+            transform: scale(1);
+            opacity: 1;
+        }
+    }
+
+    .voltar {
+        background: white;
+        color: black;
+        margin-top: 20px;
+    }
+</style>
+</head>
+
+<body>
+
+<!-- TELA INICIAL -->
+<div class="tela" id="telaInicial">
+    <h1>⚠️ Ao pesquisar, utilize apenas letras minúsculas e sem acentuação. Caso não encontre pelo nome completo, informe apenas o primeiro nome e o sobrenome.</h1>
+  
+    <input type="text" id="nome" placeholder="Digite seu nome">
+    <button onclick="buscarEquipe()">Pesquisar</button>
+</div>
+
+<!-- TELA RESULTADO -->
+<div class="tela resultado" id="telaResultado">
+    <h2 id="mensagem"></h2>
+    <img id="mascote" alt="Mascote da equipe">
+    <button class="voltar" onclick="voltar()">Voltar</button>
+</div>
+
+<script>
+function buscarEquipe() {
+    const nome = document.getElementById("nome").value.trim().toLowerCase();
+
+    if (nome === "") {
+        alert("Digite seu nome.");
+        return;
+    }
+
+    // 🔹 PARTICIPANTES (EDITE AQUI)
+    const participantes = {
+        urso: [
+          "guilherme picon",
+        "julia analia",
+        "helayne natalia matos verçosa",
+        "anne lenise oliveira fontenele",
+        "danuta de souza maia lima",
+        "kayke negreiros saraiva",
+        "agata hellen costa de oliveira",
+        "davi luiz de souza lima",
+        "debora gregorio de menezes",
+        "ana livia cavalcante de andrade",
+        "malu kouri do santo amorim",
+        "leticia oliveira barros",
+        "emily cailane da silva araujo",
+        "lhawany silveira dos santos",
+        "thalya almeida dos santos",
+        "isabela juca ribeiro",
+        "amanda karoline cabral de frança",
+        "ana clara oliveira rodrigues",
+        "rafael bastos",
+        "joao tenorio lopes de oliveira abreu",
+        "leandro elias firmino leite",
+        "larissa lirio passos",
+        "thiago ferreira de oliveira",
+        "deborah raphaely silva mariano",
+        "leticia zaffalon"
+    ],
+        leao: [
+          "yara moura da silva",
+        "debora brito nascimento",
+        "hayssa vitoria pinheiro lopes",
+        "artur souza santana",
+        "maria eduarda lima de oliveira",
+        "nicolas oliveira",
+        "eduarda de paula brusque",
+        "rebeca de almeida da cunha",
+        "nubia marques de almeida",
+        "ane beatriz nascimento figueiredo",
+        "camile cavalcante da conceiçao",
+        "aime de castro carioca",
+        "marcela arruda de andrade",
+        "rayka beatriz",
+        "maria eduarda gomes abugoche",
+        "isis de lima zumba",
+        "ryan esdras gouveia de lima",
+        "lorena samara cruz varela",
+        "sidney bernardo moura fernandes",
+        "thais souza dos santos",
+        "vinicius de souza monteiro",
+        "higo filemon farias charife",
+        "pedro henrique freitas de matos",
+        "leonardo contreiras"
+   ],
+        lobo: [
+        "gabriela mariano",
+        "maria eduarda araujo viana",
+        "hanna carolina pinheiro lopes",
+        "eduarda valentini verçosa gadelha",
+        "isaque vitor",
+        "kathyene de paula fernandes",
+        "ysabelle de holanda ferreira",
+        "gustavo mota",
+        "eduarda hadassa anute",
+        "ana lauren cavalcante de andrade",
+        "anelise batista da silva",
+        "ana clivia vidal russo",
+        "iasmin evellyn feitosa dos santos",
+        "fernanda garcia da silva",
+        "eloah nascimento costa",
+        "joao pedro souza vesquez",
+        "alana victoria carvalho de frança",
+        "giovana faria",
+        "joao vitor da costa da matias",
+        "ana angelina",
+        "lucas xavier",
+        "gabriel rebouças",
+        "arhtur albuquerque de almeida",
+        "juarez moura de souza neto",
+        "ana flavia pereira"
+    ],
+        aguia: [
+        "hyanna beatriz",
+        "maria isabel santos",
+        "agata castro",
+        "pedro maciel",
+        "geovana brana",
+        "adriel cordeiro rodrigues",
+        "laura de paula brusque",
+        "vitoria rodrigues do nascimento",
+        "luiza de queiros freire",
+        "ana clara oliveira de souza moraes",
+        "alicia vitoria maia de alme",
+        "julia rodrigues do nascimento",
+        "liz da silva viga",
+        "maria klara cavalcante rodrigues",
+        "tamyres mendes de lima",
+        "ana clara vilela de souza",
+        "arthur de queiros figueiredo",
+        "mel reatequim dias",
+        "guilherme bastos",
+        "camila stephanie araujo do couto",
+        "rebeca freitas araujo",
+        "matheus vinicius pimentel medeiros",
+        "romulo moraes de souza",
+        "emannuel abisai dos santos macedo",
+        "samuel sean gouveia de lima",
+        "lorena holanda",
+        "luisa aguiar de oliveira"
+    ]
+    };
+
+    // 🔹 EQUIPES + IMAGENS (SEUS LINKS)
+    const equipes = {
+        urso: {
+            nome: "Equipe Urso 🐻",
+            cor: "#f6a028",
+            mascote: "https://i.postimg.cc/SjbJHxtG/urso.png"
+        },
+        leao: {
+            nome: "Equipe Leão 🦁",
+            cor: "#ff5a10",
+            mascote: "https://i.postimg.cc/RC6XtCK8/leao.png"
+        },
+        lobo: {
+            nome: "Equipe Lobo 🐺",
+            cor: "#ff020c",
+            mascote: "https://i.postimg.cc/RVtskC0m/lobo.png"
+        },
+        aguia: {
+            nome: "Equipe Águia 🦅",
+            cor: "#0064b2",
+            mascote: "https://i.postimg.cc/rwPLpPMb/aguia.png"
+        }
+    };
+
+    let equipeEncontrada = null;
+
+    for (let equipe in participantes) {
+        if (participantes[equipe].includes(nome)) {
+            equipeEncontrada = equipe;
+            break;
+        }
+    }
+
+    if (!equipeEncontrada) {
+        alert("Nome não encontrado. Procure a organização.");
+        return;
+    }
+
+    const dados = equipes[equipeEncontrada];
+
+    document.getElementById("mensagem").innerText =
+        `${nome.toUpperCase()}, você faz parte da ${dados.nome}!`;
+
+    document.getElementById("mascote").src = dados.mascote;
+    document.getElementById("telaResultado").style.backgroundColor = dados.cor;
+
+    document.getElementById("telaInicial").style.display = "none";
+    document.getElementById("telaResultado").style.display = "flex";
+}
+
+function voltar() {
+    document.getElementById("telaResultado").style.display = "none";
+    document.getElementById("telaInicial").style.display = "flex";
+    document.getElementById("nome").value = "";
+}
+</script>
+
+</body>
+</html>
